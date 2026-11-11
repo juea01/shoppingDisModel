@@ -36,6 +36,9 @@ public class Course {
 
 	@Column(name = "level")
 	private int level;
+	
+	@Column(name="image_location")
+	private String imageLocation;
 
 	@Column(name = "title")
 	@Size(min = 3, max = 30, message = "Title should have at least 3 characters and no more than 30 characters")
@@ -84,7 +87,7 @@ public class Course {
 	public Course(int id,
 			@Size(min = 3, max = 30, message = "Category should have at least 3 characters and no more than 30 characters") String category,
 			@Size(min = 2, max = 30, message = "Sub Category should have at least 2 characters and no more than 30 characters") String subCategory,
-			int level, int experiencePoint, Timestamp publishDate, Timestamp lastEditDate,
+			int level, String imageLocation, int experiencePoint, Timestamp publishDate, Timestamp lastEditDate,
 			@Size(min = 3, max = 30, message = "Title should have at least 3 characters and no more than 30 characters") String title,
 			@Size(min = 5, max = 250, message = "Description should have at least 5 characters and no more than 250 characters") String description,
 			boolean premium, boolean isPublish, List<Articles> articles, List<UserCourse> userCourses, Users user) {
@@ -93,6 +96,7 @@ public class Course {
 		this.category = category;
 		this.subCategory = subCategory;
 		this.level = level;
+		this.imageLocation = imageLocation;
 		this.experiencePoint = experiencePoint;
 		this.title = title;
 		this.description = description;
@@ -135,6 +139,14 @@ public class Course {
 
 	public void setLevel(int level) {
 		this.level = level;
+	}
+	
+	public String getImageLocation() {
+		return imageLocation;
+	}
+
+	public void setImageLocation(String imageLocation) {
+		this.imageLocation = imageLocation;
 	}
 
 	public String getTitle() {
