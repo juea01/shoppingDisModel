@@ -105,6 +105,9 @@ public class Users {
 
 	@Column(name = "password_reset_code")
 	private String passwordResetCode;
+	
+	@Column(name = "highest_streak_days")
+	private int highestStreakDays;
 
 	@OneToMany(mappedBy = "user") // this way "mappedBy" only create relationship column in Order, not in user
 	@JsonIgnore
@@ -163,7 +166,7 @@ public class Users {
 			String role, int questionCount, @Email(message = "Please enter valid email") String email, String phone,
 			String address, @Size(min = 2, message = "City name should have atleast 2 characters") String city,
 			String state, @Size(min = 2, message = "Country name should have atleast 2 characters") String country,
-			int postalCode, int experiencePoint, boolean emailSubscription, boolean emailVerified, List<Orders> orders,
+			int postalCode, int experiencePoint, int highestStreakDays, boolean emailSubscription, boolean emailVerified, List<Orders> orders,
 			List<Articles> articles, List<UserPrivacySetting> privacySettings, List<Comment> comments, List<Reply> reply,
 			@Size(min = 2, message = "Occupation should have at least two characters") String occupation,
 			@Size(min = 2, message = "Gender should have at least two characters") String gender, boolean above18,
@@ -187,6 +190,7 @@ public class Users {
 		this.country = country;
 		this.postalCode = postalCode;
 		this.experiencePoint = experiencePoint;
+		this.highestStreakDays = highestStreakDays;
 		this.emailSubscription = emailSubscription;
 		this.emailVerified = emailVerified;
 		this.orders = orders;
@@ -423,6 +427,15 @@ public class Users {
 
 	public void setEmailConfirmCode(String emailConfirmCode) {
 		this.emailConfirmCode = emailConfirmCode;
+	}
+	
+
+	public int getHighestStreakDays() {
+		return highestStreakDays;
+	}
+
+	public void setHighestStreakDays(int highestStreakDays) {
+		this.highestStreakDays = highestStreakDays;
 	}
 
 	public String getPasswordResetCode() {
